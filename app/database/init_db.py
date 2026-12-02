@@ -201,20 +201,6 @@ def seed_sample_student_profiles(conn: sqlite3.Connection) -> int:
         if cursor.rowcount > 0:
             inserted_count += 1
 
-    # Seed isolated sample reservations for Arnav and Rahul
-    cursor.execute(
-        """
-        INSERT OR IGNORE INTO bookings (booking_id, student_id, student_name, lab_id, booking_date, start_time, end_time, status)
-        VALUES (101, 'student_arnav_001', 'Arnav', 1, '2026-11-20', '10:00', '12:00', 'confirmed');
-        """
-    )
-    cursor.execute(
-        """
-        INSERT OR IGNORE INTO room_bookings (booking_id, student_id, student_name, room_id, booking_date, start_time, end_time, status)
-        VALUES (201, 'student_rahul_002', 'Rahul', 2, '2026-11-20', '14:00', '16:00', 'confirmed');
-        """
-    )
-
     return inserted_count
 
 

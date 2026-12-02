@@ -2601,7 +2601,16 @@ elif is_admin and st.session_state.current_page == "📥 Booking Requests":
         def render_admin_request_list(status_filter=None, tab_key="all"):
             raw_list = get_all_booking_requests(status_filter=status_filter)
             if not raw_list:
-                st.info(f"No requests found matching filter: {status_filter or 'All'}.")
+                if status_filter is None:
+                    st.info("No booking requests yet. New student booking requests will appear here.")
+                elif status_filter == "pending":
+                    st.info("No pending booking requests at this time. New student booking requests will appear here.")
+                elif status_filter == "approved":
+                    st.info("No approved booking requests yet.")
+                elif status_filter == "rejected":
+                    st.info("No rejected booking requests yet.")
+                else:
+                    st.info(f"No requests found matching filter: {status_filter}.")
                 return
 
             seen_r_ids = set()
@@ -2868,6 +2877,7 @@ elif not is_admin and st.session_state.current_page == "📊 Student Dashboard":
             st.rerun()
     with h_c3:
         if st.button("🏢 Check Available Facilities", use_container_width=True, key="h_p3"):
+            st.session_state.facilities_focus = "availability"
             st.session_state.current_page = "🏢 Facilities"
             st.rerun()
     with h_c4:
@@ -3050,35 +3060,61 @@ elif st.session_state.current_page == "💬 AI Assistant":
     st.markdown(f"### 💬 AI Campus Assistant ({student_name})")
     st.caption("Hello! I'm your CampusPilot AI assistant. What would you like to do today?")
 
-    # Operation Shortcuts
+    # Operation Shortcuts (Direct Functional Navigation for Students)
     st.markdown("**Quick Operation Shortcuts:**")
     ap_c1, ap_c2, ap_c3 = st.columns(3)
     with ap_c1:
         if st.button("🔬 Book a Laboratory", use_container_width=True, key="ap_p1"):
-            process_user_input("Book a Laboratory")
-            st.rerun()
+            if not is_admin:
+                st.session_state.current_page = "🔬 Lab Booking"
+                st.rerun()
+            else:
+                process_user_input("Book a Laboratory")
+                st.rerun()
     with ap_c2:
         if st.button("📚 Book a Discussion Room", use_container_width=True, key="ap_p2"):
-            process_user_input("Book a Discussion Room")
-            st.rerun()
+            if not is_admin:
+                st.session_state.current_page = "📚 Discussion Rooms"
+                st.rerun()
+            else:
+                process_user_input("Book a Discussion Room")
+                st.rerun()
     with ap_c3:
         if st.button("🔍 Check Availability", use_container_width=True, key="ap_p3"):
-            process_user_input("Check Availability")
-            st.rerun()
+            if not is_admin:
+                st.session_state.facilities_focus = "availability"
+                st.session_state.current_page = "🏢 Facilities"
+                st.rerun()
+            else:
+                process_user_input("Check Availability")
+                st.rerun()
 
     ap_c4, ap_c5, ap_c6 = st.columns(3)
     with ap_c4:
         if st.button("📋 View My Bookings", use_container_width=True, key="ap_p4"):
-            process_user_input("View My Bookings")
-            st.rerun()
+            if not is_admin:
+                st.session_state.current_page = "📋 My Bookings"
+                st.rerun()
+            else:
+                process_user_input("View My Bookings")
+                st.rerun()
     with ap_c5:
         if st.button("🏖️ Submit a Leave Request", use_container_width=True, key="ap_p5"):
-            process_user_input("Submit a Leave Request")
-            st.rerun()
+            if not is_admin:
+                st.session_state.current_page = "🏖️ Leave Requests"
+                st.rerun()
+            else:
+                process_user_input("Submit a Leave Request")
+                st.rerun()
     with ap_c6:
         if st.button("🏢 Campus Facility Information", use_container_width=True, key="ap_p6"):
-            process_user_input("Campus Facility Information")
-            st.rerun()
+            if not is_admin:
+                st.session_state.facilities_focus = "directory"
+                st.session_state.current_page = "🏢 Facilities"
+                st.rerun()
+            else:
+                process_user_input("Campus Facility Information")
+                st.rerun()
 
     st.markdown("---")
 
@@ -3340,23 +3376,26 @@ elif not is_admin and st.session_state.current_page == "📚 Discussion Rooms":
 
             with col_rbtn2:
                 if st.button("⚡ Reserve Discussion Room", type="primary", use_container_width=True, key="btn_confirm_room"):
-                    with st.spinner("Reserving room in SQLite..."):
-                        try:
-                            rb_rec = create_room_booking(
-                                student_id=user_id,
-                                student_name=student_name,
-                                room_id=selected_room_id,
-                                booking_date=room_date_str,
-                                start_time=start_rt,
-                                end_time=end_rt,
-                                status="confirmed",
-                                purpose=room_purpose.strip(),
-                            )
-                            st.success(f"🎉 Discussion Room Reserved! Reference #{rb_rec['booking_id']}")
-                            time.sleep(1)
-                            st.rerun()
-                        except Exception as ex:
-                            st.error(f"Reservation Error: {str(ex)}")
+                    if not room_purpose.strip():
+                        st.error("Please provide the purpose of your discussion room reservation.")
+                    else:
+                        with st.spinner("Reserving room in SQLite..."):
+                            try:
+                                rb_rec = create_room_booking(
+                                    student_id=user_id,
+                                    student_name=student_name,
+                                    room_id=selected_room_id,
+                                    booking_date=room_date_str,
+                                    start_time=start_rt,
+                                    end_time=end_rt,
+                                    status="confirmed",
+                                    purpose=room_purpose.strip(),
+                                )
+                                st.success(f"🎉 Discussion Room Reserved! Reference #{rb_rec['booking_id']} (Status: CONFIRMED)")
+                                time.sleep(1)
+                                st.rerun()
+                            except Exception as ex:
+                                st.error(f"Reservation Error: {str(ex)}")
 
     with col_r_display:
         st.markdown(f"#### 📋 Reservations on {room_date_str if 'room_date_str' in locals() else today_str}")
@@ -3577,9 +3616,109 @@ elif not is_admin and st.session_state.current_page == "🏖️ Leave Requests":
 # STUDENT VIEW 6: 🏢 FACILITIES CATALOG
 # ------------------------------------------------------------------------------
 elif not is_admin and st.session_state.current_page == "🏢 Facilities":
-    st.markdown("### 🏢 Campus Facilities Directory")
-    st.caption("Explore verified specifications, workstation capacities, and installed hardware/software across campus venues:")
+    st.markdown("### 🏢 Campus Facilities & Live Availability")
+    st.caption("Check real-time facility availability from SQLite, explore verified hardware/equipment specifications, or ask CampusPilot AI:")
 
+    focus_mode = st.session_state.get("facilities_focus", "directory")
+    avail_expanded = (focus_mode == "availability")
+
+    # 1. INTERACTIVE LIVE AVAILABILITY CHECKER
+    with st.expander("🔍 Check Live Facility Availability", expanded=avail_expanded or True):
+        av_c1, av_c2, av_c3 = st.columns([1.1, 1, 1.1])
+        with av_c1:
+            avail_fac_type = st.selectbox(
+                "Facility Type",
+                ["Laboratory", "Discussion Room"],
+                key="avail_check_type",
+            )
+        with av_c2:
+            avail_date = st.date_input(
+                "Date",
+                value=date.today() + timedelta(days=1),
+                key="avail_check_date",
+            )
+        with av_c3:
+            avail_slots = [
+                ("09:00", "11:00"),
+                ("10:00", "12:00"),
+                ("11:00", "13:00"),
+                ("13:00", "15:00"),
+                ("14:00", "16:00"),
+                ("15:00", "17:00"),
+            ]
+            avail_slot_labels = [f"{s} - {e}" for s, e in avail_slots]
+            avail_pick_slot = st.selectbox("Time Range", avail_slot_labels, index=1, key="avail_check_slot")
+
+        av_start, av_end = avail_pick_slot.split(" - ")
+        av_date_str = avail_date.strftime("%Y-%m-%d")
+
+        if st.button("🔍 Check Availability Now", type="primary", key="btn_run_live_avail"):
+            st.session_state.avail_last_checked = {
+                "type": avail_fac_type,
+                "date": av_date_str,
+                "start": av_start,
+                "end": av_end,
+            }
+
+        # Always compute live availability from SQLite for the selected parameters
+        with st.spinner("Checking real-time SQLite availability..."):
+            avail_results = recommend_matching_facilities(
+                facility_type=avail_fac_type,
+                booking_date=av_date_str,
+                start_time=av_start,
+                end_time=av_end,
+                min_capacity=1,
+            )
+            enabled_map = (
+                {l["lab_id"]: bool(l.get("is_enabled", 1)) for l in labs}
+                if avail_fac_type == "Laboratory"
+                else {r["room_id"]: bool(r.get("is_enabled", 1)) for r in rooms}
+            )
+
+            avail_count = 0
+            for item in avail_results:
+                fid = item["facility_id"]
+                is_enabled_fac = enabled_map.get(fid, True)
+                is_free = bool(item["is_available"]) and is_enabled_fac
+                if is_free:
+                    avail_count += 1
+
+            st.markdown(
+                f"**{avail_fac_type} Availability on `{av_date_str}` ({av_start} - {av_end}):** "
+                f"`{avail_count} Available` / `{len(avail_results)} Total`"
+            )
+
+            av_cols = st.columns(3)
+            for idx, item in enumerate(avail_results):
+                fid = item["facility_id"]
+                is_enabled_fac = enabled_map.get(fid, True)
+                is_free = bool(item["is_available"]) and is_enabled_fac
+                status_badge_cls = "badge-live" if is_free else "badge-offline"
+                status_label = "AVAILABLE" if is_free else ("MAINTENANCE" if not is_enabled_fac else "UNAVAILABLE (BOOKED)")
+                cap_unit = "Workstations" if avail_fac_type == "Laboratory" else "Seats"
+
+                with av_cols[idx % 3]:
+                    st.markdown(
+                        clean_html(f"""
+                        <div class="content-card" style="margin-bottom: 0.65rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                                <span style="font-weight: 800; font-size: 0.98rem; color: #0F172A;">{item['facility_name']}</span>
+                                <span class="{status_badge_cls}">{status_label}</span>
+                            </div>
+                            <div style="font-size: 0.8rem; color: #64748B; line-height: 1.45;">
+                                📍 {item['location']}<br>
+                                👥 Capacity: <b>{item['capacity']} {cap_unit}</b>
+                            </div>
+                        </div>
+                        """),
+                        unsafe_allow_html=True,
+                    )
+                    if is_free:
+                        if st.button(f"⚡ Book {item['facility_name']}", key=f"avail_book_{avail_fac_type}_{fid}", use_container_width=True):
+                            st.session_state.current_page = "🔬 Lab Booking" if avail_fac_type == "Laboratory" else "📚 Discussion Rooms"
+                            st.rerun()
+
+    st.markdown("---")
     st.markdown("#### 🔬 Engineering & Computer Laboratories")
     l_c1, l_c2, l_c3 = st.columns(3)
     cols = [l_c1, l_c2, l_c3]
@@ -3642,6 +3781,29 @@ elif not is_admin and st.session_state.current_page == "🏢 Facilities":
                 if st.button(f"⚡ Book {room['room_name']}", key=f"fac_book_room_{room['room_id']}", use_container_width=True):
                     st.session_state.current_page = "📚 Discussion Rooms"
                     st.rerun()
+
+    st.markdown("---")
+    st.markdown("#### 🤖 Ask Gemini AI About Campus Facilities")
+    fac_ai_query = st.text_input(
+        "Ask a question about lab equipment, room capacities, or recommendations",
+        placeholder="e.g. Which lab has NVIDIA RTX 4090 GPUs or which room fits 8 students?",
+        key="fac_ai_question_input",
+    )
+    if st.button("💬 Ask AI Assistant", key="btn_fac_ask_ai"):
+        if not fac_ai_query.strip():
+            st.warning("Please enter a facility question.")
+        else:
+            with st.spinner("Consulting CampusPilot AI and facility database..."):
+                try:
+                    agent = get_agent()
+                    ai_out = agent.run(
+                        user_input=fac_ai_query.strip(),
+                        student_id=user_id,
+                        student_name=student_name,
+                    )
+                    st.info(ai_out.get("response", "Unable to retrieve facility response."))
+                except Exception as exc:
+                    st.error(f"AI Assistant error: {exc}")
 
 
 # ------------------------------------------------------------------------------
