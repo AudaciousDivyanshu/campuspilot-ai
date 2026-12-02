@@ -870,30 +870,17 @@
     "avatar": "\ud83d\udee1\ufe0f",
     "created_at": "2026-11-26T00:33:07.089133"
   },
-  "student_a_iso@campus.edu": {
-    "user_id": "student_same_name_student_ROLL_999",
-    "full_name": "Same Name Student",
-    "display_name": "Same Name Student",
-    "email": "student_a_iso@campus.edu",
-    "password_hash": "7a84d54eb7d85d016d20d95c48e9df44f4e36eff5e3c003a67cbf33af591a82b",
+  "fastapi.student.cce6f1@campus.edu": {
+    "user_id": "student_api_student_API2026_001_8e49e2",
+    "full_name": "API Student",
+    "display_name": "API Student",
+    "email": "fastapi.student.cce6f1@campus.edu",
+    "password_hash": "ae736551fa1f81445be17f422430d9245820a00d96a4d518c0c4956258f065f1",
     "account_type": "Student",
-    "student_id": "ROLL-999",
+    "student_id": "API2026-001",
     "university": "Lovely Professional University",
     "department": "Computer Science & Engineering",
     "avatar": "\ud83d\udc68\u200d\ud83c\udf93",
-    "created_at": "2026-11-27T01:29:21.440325"
-  },
-  "student_b_iso@campus.edu": {
-    "user_id": "student_same_name_student_ROLL_999_e7311d",
-    "full_name": "Same Name Student",
-    "display_name": "Same Name Student",
-    "email": "student_b_iso@campus.edu",
-    "password_hash": "7a84d54eb7d85d016d20d95c48e9df44f4e36eff5e3c003a67cbf33af591a82b",
-    "account_type": "Student",
-    "student_id": "ROLL-999",
-    "university": "Lovely Professional University",
-    "department": "Artificial Intelligence",
-    "avatar": "\ud83d\udc68\u200d\ud83c\udf93",
-    "created_at": "2026-11-27T01:29:21.586071"
+    "created_at": "2026-11-29T01:20:20.043441"
   }
 }
