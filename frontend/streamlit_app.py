@@ -655,6 +655,335 @@ def inject_theme_css():
         border-radius: 10px !important;
         color: {text_primary} !important;
     }}
+
+    /* ======================================================================
+       MULTI-SECTION LANDING PAGE DESIGN SYSTEM
+       ====================================================================== */
+    html, body, .stApp, [data-testid="stAppViewContainer"] {{
+        scroll-behavior: smooth !important;
+    }}
+
+    /* Ensure sticky navbar works cleanly inside Streamlit containers */
+    [data-testid="stAppViewContainer"] > .main,
+    .block-container {{
+        overflow: visible !important;
+    }}
+
+    .cp-section-anchor {{
+        display: block;
+        height: 1px;
+        scroll-margin-top: 88px;
+    }}
+
+    /* Section 1: Sticky Navbar */
+    .cp-navbar {{
+        position: sticky;
+        top: 0.75rem;
+        z-index: 999;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.72rem 1.35rem;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+        margin-bottom: 1.75rem;
+    }}
+
+    .cp-nav-brand {{
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        text-decoration: none !important;
+    }}
+
+    .cp-nav-logo {{
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.15rem;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    }}
+
+    .cp-nav-title {{
+        font-size: 1.12rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.02em;
+    }}
+
+    .cp-nav-links {{
+        display: flex;
+        align-items: center;
+        gap: 1.4rem;
+        flex-wrap: wrap;
+    }}
+
+    .cp-nav-link {{
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #475569 !important;
+        text-decoration: none !important;
+        transition: color 0.18s ease;
+    }}
+
+    .cp-nav-link:hover {{
+        color: #E50914 !important;
+    }}
+
+    .cp-nav-cta {{
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: linear-gradient(135deg, #E50914 0%, #B91C1C 100%);
+        color: #FFFFFF !important;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 0.52rem 1.15rem;
+        border-radius: 10px;
+        text-decoration: none !important;
+        box-shadow: 0 4px 12px rgba(229, 9, 20, 0.28);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        white-space: nowrap;
+    }}
+
+    .cp-nav-cta:hover {{
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(229, 9, 20, 0.38);
+    }}
+
+    /* Section 2: Hero */
+    .cp-hero {{
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 62%, #FFF5F5 100%);
+        border: 1px solid #E2E8F0;
+        border-radius: 22px;
+        padding: 2.75rem 2.5rem;
+        box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+        margin-bottom: 3rem;
+        display: grid;
+        grid-template-columns: 1.18fr 0.82fr;
+        gap: 2.25rem;
+        align-items: center;
+    }}
+
+    .cp-hero-title {{
+        font-size: 2.55rem;
+        font-weight: 900;
+        line-height: 1.12;
+        color: #0F172A;
+        letter-spacing: -0.03em;
+        margin: 0 0 1rem 0;
+    }}
+
+    .cp-hero-actions {{
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        flex-wrap: wrap;
+        margin-top: 1.4rem;
+    }}
+
+    .cp-btn-primary {{
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: linear-gradient(135deg, #E50914 0%, #B91C1C 100%);
+        color: #FFFFFF !important;
+        font-size: 0.94rem;
+        font-weight: 700;
+        padding: 0.78rem 1.5rem;
+        border-radius: 12px;
+        text-decoration: none !important;
+        box-shadow: 0 6px 18px rgba(229, 9, 20, 0.3);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }}
+
+    .cp-btn-primary:hover {{
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(229, 9, 20, 0.4);
+    }}
+
+    .cp-btn-secondary {{
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: #FFFFFF;
+        color: #0F172A !important;
+        border: 1.5px solid #CBD5E1;
+        font-size: 0.94rem;
+        font-weight: 700;
+        padding: 0.76rem 1.4rem;
+        border-radius: 12px;
+        text-decoration: none !important;
+        transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }}
+
+    .cp-btn-secondary:hover {{
+        border-color: #E50914;
+        background: #FFF5F5;
+        transform: translateY(-2px);
+    }}
+
+    /* Section Headings */
+    .cp-section-header {{
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 2rem auto;
+    }}
+
+    .cp-section-eyebrow {{
+        display: inline-block;
+        background: rgba(229, 9, 20, 0.08);
+        color: #DC2626;
+        border: 1px solid rgba(229, 9, 20, 0.22);
+        font-size: 0.73rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 0.26rem 0.8rem;
+        border-radius: 9999px;
+        margin-bottom: 0.7rem;
+    }}
+
+    .cp-section-title {{
+        font-size: 1.95rem;
+        font-weight: 800;
+        color: #0F172A;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.55rem 0;
+    }}
+
+    .cp-section-sub {{
+        font-size: 0.96rem;
+        color: #64748B;
+        line-height: 1.6;
+        margin: 0;
+    }}
+
+    /* Section 3: Feature Grid */
+    .cp-features-grid {{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 3.5rem;
+    }}
+
+    .cp-feature-card {{
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+    }}
+
+    .cp-feature-card:hover {{
+        transform: translateY(-4px);
+        border-color: #E50914;
+        box-shadow: 0 12px 28px rgba(229, 9, 20, 0.09);
+    }}
+
+    .cp-feature-icon {{
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        margin-bottom: 0.2rem;
+    }}
+
+    /* Section 4: About */
+    .cp-about-box {{
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 20px;
+        padding: 2.25rem;
+        box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+        margin-bottom: 3.5rem;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        align-items: center;
+    }}
+
+    /* Section 5: How It Works */
+    .cp-steps-grid {{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.35rem;
+        margin-bottom: 3.75rem;
+    }}
+
+    .cp-step-card {{
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-top: 3px solid #E50914;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }}
+
+    .cp-step-card:hover {{
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }}
+
+    /* Section 7: Footer */
+    .cp-footer {{
+        display: block !important;
+        visibility: visible !important;
+        margin-top: 3.5rem;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 2rem 2rem 1.5rem 2rem;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }}
+
+    .cp-footer-grid {{
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 1.75rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #F1F5F9;
+    }}
+
+    @media (max-width: 900px) {{
+        .cp-navbar {{
+            flex-wrap: wrap;
+            padding: 0.7rem 1rem;
+        }}
+        .cp-nav-links {{
+            gap: 0.85rem;
+            font-size: 0.82rem;
+        }}
+        .cp-hero,
+        .cp-about-box,
+        .cp-steps-grid,
+        .cp-footer-grid {{
+            grid-template-columns: 1fr !important;
+            padding: 1.5rem !important;
+        }}
+        .cp-hero-title {{
+            font-size: 1.9rem !important;
+        }}
+    }}
     </style>
     """
     st.markdown(clean_html(css), unsafe_allow_html=True)
@@ -680,132 +1009,295 @@ def get_agent():
 
 
 # ==============================================================================
-# SAAS TWO-COLUMN AUTHENTICATION EXPERIENCE (SINGLE WHITE THEME)
+# MULTI-SECTION SAAS LANDING PAGE & AUTHENTICATION EXPERIENCE (SINGLE WHITE THEME)
 # ==============================================================================
 if st.session_state.authenticated_user is None:
-    # Main Two-Column Layout
-    col_left_brand, col_right_auth = st.columns([1.05, 1.25], gap="large")
+    # --------------------------------------------------------------------------
+    # SECTION 1: STICKY NAVIGATION BAR
+    # --------------------------------------------------------------------------
+    st.markdown(
+        clean_html("""
+        <div class="cp-navbar">
+            <a href="#home" class="cp-nav-brand">
+                <div class="cp-nav-logo">🎓</div>
+                <span class="cp-nav-title">CampusPilot <span style="color: #E50914;">AI</span></span>
+            </a>
+            <div class="cp-nav-links">
+                <a href="#home" class="cp-nav-link">Home</a>
+                <a href="#features" class="cp-nav-link">Features</a>
+                <a href="#about" class="cp-nav-link">About</a>
+                <a href="#how-it-works" class="cp-nav-link">How It Works</a>
+                <a href="#contact" class="cp-nav-link">Contact</a>
+            </div>
+            <a href="#auth" class="cp-nav-cta">Get Started →</a>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
 
     # --------------------------------------------------------------------------
-    # LEFT PANEL: BRANDING & PLATFORM CAPABILITIES
+    # SECTION 2: HERO SECTION
     # --------------------------------------------------------------------------
-    with col_left_brand:
-        # Premium SaaS Hero Section (Light Theme: Navy, Crimson Red & Subtle Pastels)
-        st.markdown(
-            clean_html(f"""
-            <div style="position: relative; overflow: hidden; background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 65%, #FFF5F5 100%); border: 1px solid #E2E8F0; border-radius: 18px; padding: 1.5rem 1.45rem 1.35rem 1.45rem; margin-bottom: 1rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);">
-                <div style="position: absolute; top: -42px; right: -42px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(229, 9, 20, 0.08) 0%, rgba(229, 9, 20, 0) 70%); pointer-events: none;"></div>
-                <div style="position: absolute; bottom: -36px; left: -36px; width: 130px; height: 130px; background: radial-gradient(circle, rgba(15, 23, 42, 0.05) 0%, rgba(15, 23, 42, 0) 70%); pointer-events: none;"></div>
-
-                <div style="display: flex; gap: 0.55rem; align-items: center; margin-bottom: 1.15rem; flex-wrap: wrap; position: relative;">
+    st.markdown(
+        clean_html("""
+        <span id="home" class="cp-section-anchor"></span>
+        <div class="cp-hero">
+            <div style="position: relative; z-index: 2;">
+                <div style="display: flex; gap: 0.55rem; align-items: center; margin-bottom: 1.15rem; flex-wrap: wrap;">
                     <span style="display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(229, 9, 20, 0.08); color: #DC2626; border: 1px solid rgba(229, 9, 20, 0.22); font-size: 0.72rem; font-weight: 700; padding: 0.28rem 0.75rem; border-radius: 9999px; letter-spacing: 0.03em;">
                         <span style="font-size: 0.6rem;">●</span> Academic Operations 2026
                     </span>
-                    <span style="display: inline-flex; align-items: center; background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.7rem; border-radius: 9999px; letter-spacing: 0.01em;">
+                    <span style="display: inline-flex; align-items: center; background: #F1F5F9; color: #475569; border: 1px solid #E2E8F0; font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.7rem; border-radius: 9999px;">
                         Version 2.5 Production
                     </span>
                 </div>
 
-                <div style="display: flex; align-items: center; gap: 0.9rem; margin-bottom: 0.85rem; position: relative;">
-                    <div style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14); flex-shrink: 0;">
-                        🎓
-                    </div>
-                    <div>
-                        <h1 style="font-size: 2.2rem; font-weight: 900; line-height: 1.08; margin: 0 0 0.22rem 0; letter-spacing: -0.03em; color: #0F172A;">
-                            CampusPilot <span style="color: #E50914;">AI</span>
-                        </h1>
-                        <div style="font-size: 0.94rem; font-weight: 700; color: #E50914; letter-spacing: -0.01em;">
-                            Smart Campus Facility &amp; Operations Platform
-                        </div>
-                    </div>
-                </div>
+                <h1 class="cp-hero-title">
+                    Smart Campus Facility &amp; <span style="color: #E50914;">Operations</span> Platform
+                </h1>
 
-                <p style="font-size: 0.89rem; color: #475569; line-height: 1.62; margin: 0 0 1rem 0; position: relative;">
+                <p style="font-size: 1.02rem; color: #334155; font-weight: 600; line-height: 1.6; margin: 0 0 0.75rem 0;">
                     CampusPilot AI connects students and faculty administrators with real-time availability across university computer laboratories, specialized engineering suites, and collaborative study rooms.
                 </p>
 
-                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; position: relative;">
-                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.73rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">⚡ Live SQLite Sync</span>
-                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.73rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">🔒 Role-Based Access</span>
-                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.73rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">🤖 Gemini AI Assistant</span>
-                </div>
-            </div>
-            """),
-            unsafe_allow_html=True,
-        )
+                <p style="font-size: 0.9rem; color: #64748B; line-height: 1.62; margin: 0 0 1.25rem 0;">
+                    Book computing resources with automated conflict checks, submit academic leave requests, and manage departmental approvals from one unified workspace.
+                </p>
 
-        # Core Platform Capabilities Card
-        st.markdown(
-            clean_html(f"""
-            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.2rem 1.25rem; margin-bottom: 0.95rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);">
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.7rem; margin-bottom: 0.85rem; border-bottom: 1px solid #F1F5F9;">
-                    <span style="font-size: 0.74rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.06em;">
-                        Core Platform Capabilities
-                    </span>
-                    <span style="font-size: 0.7rem; font-weight: 700; color: #E50914; background: rgba(229, 9, 20, 0.07); padding: 0.15rem 0.5rem; border-radius: 6px;">
-                        5 Modules
-                    </span>
+                <div style="display: flex; gap: 0.55rem; flex-wrap: wrap;">
+                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.76rem; font-weight: 600; padding: 0.32rem 0.75rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">⚡ Real-time Sync</span>
+                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.76rem; font-weight: 600; padding: 0.32rem 0.75rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">🔒 Role-Based Access</span>
+                    <span style="background: #FFFFFF; border: 1px solid #E2E8F0; color: #0F172A; font-size: 0.76rem; font-weight: 600; padding: 0.32rem 0.75rem; border-radius: 8px; box-shadow: 0 1px 2px rgba(15,23,42,0.03);">🤖 Gemini AI Assistant</span>
                 </div>
-                <div style="display: flex; flex-direction: column; gap: 0.85rem;">
-                    <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                        <span style="background: #FEF2F2; color: #E50914; border: 1px solid #FECACA; border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">⚡</span>
-                        <div>
-                            <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.1rem;">Real-time Lab &amp; Room Availability</div>
-                            <div style="font-size: 0.78rem; color: #64748B; line-height: 1.45;">Live workstation counts and automated schedule conflict checking across all campus zones.</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                        <span style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">📅</span>
-                        <div>
-                            <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.1rem;">Smart Booking Management</div>
-                            <div style="font-size: 0.78rem; color: #64748B; line-height: 1.45;">Zero double-booking guarantee with automated slot verification and instant confirmation ID receipts.</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                        <span style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">🤖</span>
-                        <div>
-                            <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.1rem;">Gemini AI Campus Assistant</div>
-                            <div style="font-size: 0.78rem; color: #64748B; line-height: 1.45;">Autonomous natural language request parsing for equipment specs, capacity, and smart recommendations.</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                        <span style="background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A; border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">🛡️</span>
-                        <div>
-                            <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.1rem;">Role-Based Access Control</div>
-                            <div style="font-size: 0.78rem; color: #64748B; line-height: 1.45;">Dedicated Student workflows and Faculty/Administrator approval &amp; facility override panels.</div>
-                        </div>
-                    </div>
-                    <div style="display: flex; gap: 0.8rem; align-items: flex-start;">
-                        <span style="background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;">🏖️</span>
-                        <div>
-                            <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.1rem;">Student Leave &amp; Approval Workflow</div>
-                            <div style="font-size: 0.78rem; color: #64748B; line-height: 1.45;">Structured academic &amp; medical leave applications with live administrator review and feedback.</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            """),
-            unsafe_allow_html=True,
-        )
 
-        # Subtle Bottom Endorsement Card
-        st.markdown(
-            clean_html(f"""
-            <div style="background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%); border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.85rem 1.05rem;">
-                <div style="font-size: 0.78rem; color: #475569; display: flex; align-items: center; gap: 0.6rem; line-height: 1.45;">
-                    <span style="font-size: 1.05rem;">✨</span>
-                    <span>Trusted by university academic departments, computing laboratories, and student study centers across campus.</span>
+                <div class="cp-hero-actions">
+                    <a href="#auth" class="cp-btn-primary">Get Started →</a>
+                    <a href="#features" class="cp-btn-secondary">Explore Features</a>
                 </div>
             </div>
-            """),
-            unsafe_allow_html=True,
-        )
+
+            <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px; padding: 1.35rem; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08); position: relative; z-index: 2;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 0.75rem; margin-bottom: 0.9rem; border-bottom: 1px solid #F1F5F9;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="width: 10px; height: 10px; border-radius: 50%; background: #E50914; display: inline-block;"></span>
+                        <span style="font-size: 0.82rem; font-weight: 800; color: #0F172A;">CampusPilot Workspace Preview</span>
+                    </div>
+                    <span style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 9999px;">● SQLite Live</span>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 0.7rem;">
+                    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.8rem 0.95rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 0.84rem; font-weight: 700; color: #0F172A;">🔬 AI &amp; ML Lab</div>
+                            <div style="font-size: 0.74rem; color: #64748B;">Conflict-verified scheduling &amp; admin review</div>
+                        </div>
+                        <span style="background: rgba(245, 158, 11, 0.12); color: #D97706; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px;">Approval Queue</span>
+                    </div>
+
+                    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.8rem 0.95rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 0.84rem; font-weight: 700; color: #0F172A;">💻 Computer Laboratories</div>
+                            <div style="font-size: 0.74rem; color: #64748B;">Workstation allocation &amp; live slot ledger</div>
+                        </div>
+                        <span style="background: #ECFDF5; color: #059669; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px;">Active</span>
+                    </div>
+
+                    <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.8rem 0.95rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-size: 0.84rem; font-weight: 700; color: #0F172A;">📚 Discussion Rooms</div>
+                            <div style="font-size: 0.74rem; color: #64748B;">Instant self-service student reservations</div>
+                        </div>
+                        <span style="background: #EFF6FF; color: #2563EB; font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 9999px;">Self-Service</span>
+                    </div>
+
+                    <div style="background: #FFF5F5; border: 1px solid #FECACA; border-radius: 12px; padding: 0.8rem 0.95rem; display: flex; align-items: center; gap: 0.65rem;">
+                        <span style="font-size: 1.1rem;">🤖</span>
+                        <div style="font-size: 0.76rem; color: #475569; line-height: 1.4;">
+                            <b style="color: #0F172A;">Gemini AI Assistant:</b> Natural-language booking &amp; smart facility recommendations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
 
     # --------------------------------------------------------------------------
-    # RIGHT PANEL: AUTHENTICATION CARD WITH DISTINCT TABS
+    # SECTION 3: FEATURES (5 CORE PLATFORM CAPABILITIES)
     # --------------------------------------------------------------------------
-    with col_right_auth:
-        tab_signin, tab_create = st.tabs(["🔐 Sign In", "📝 Create Account"])
+    st.markdown(
+        clean_html("""
+        <span id="features" class="cp-section-anchor"></span>
+        <div class="cp-section-header">
+            <span class="cp-section-eyebrow">Platform Capabilities</span>
+            <h2 class="cp-section-title">Everything Needed for Modern Campus Operations</h2>
+            <p class="cp-section-sub">
+                Built to eliminate scheduling conflicts, streamline administrative reviews, and give students instant visibility into campus facilities.
+            </p>
+        </div>
+
+        <div class="cp-features-grid">
+            <div class="cp-feature-card">
+                <div class="cp-feature-icon" style="background: #FEF2F2; color: #E50914; border: 1px solid #FECACA;">⚡</div>
+                <div style="font-size: 1.02rem; font-weight: 800; color: #0F172A;">Real-time Lab &amp; Room Availability</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Live workstation counts, facility operational status, and automated schedule conflict checking across all campus zones.
+                </div>
+            </div>
+
+            <div class="cp-feature-card">
+                <div class="cp-feature-icon" style="background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0;">📅</div>
+                <div style="font-size: 1.02rem; font-weight: 800; color: #0F172A;">Smart Booking Management</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Zero double-booking guarantee with automated slot verification, instant reference IDs, and user-isolated reservation ledgers.
+                </div>
+            </div>
+
+            <div class="cp-feature-card">
+                <div class="cp-feature-icon" style="background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA;">🤖</div>
+                <div style="font-size: 1.02rem; font-weight: 800; color: #0F172A;">Gemini AI Campus Assistant</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Autonomous natural language request parsing for equipment specs, capacity matching, and multi-turn booking confirmation.
+                </div>
+            </div>
+
+            <div class="cp-feature-card">
+                <div class="cp-feature-icon" style="background: #FFFBEB; color: #D97706; border: 1px solid #FDE68A;">🛡️</div>
+                <div style="font-size: 1.02rem; font-weight: 800; color: #0F172A;">Role-Based Access Control</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Dedicated Student workflows and Faculty/Administrator approval queues with facility enable/disable overrides.
+                </div>
+            </div>
+
+            <div class="cp-feature-card">
+                <div class="cp-feature-icon" style="background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE;">🏖️</div>
+                <div style="font-size: 1.02rem; font-weight: 800; color: #0F172A;">Student Leave &amp; Approval Workflow</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Structured academic and medical leave applications with live administrator review, documented feedback, and real-time status sync.
+                </div>
+            </div>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
+
+    # --------------------------------------------------------------------------
+    # SECTION 4: ABOUT CAMPUSPILOT AI
+    # --------------------------------------------------------------------------
+    st.markdown(
+        clean_html("""
+        <span id="about" class="cp-section-anchor"></span>
+        <div class="cp-about-box">
+            <div>
+                <span class="cp-section-eyebrow">About CampusPilot AI</span>
+                <h2 style="font-size: 1.75rem; font-weight: 800; color: #0F172A; letter-spacing: -0.02em; margin: 0 0 0.85rem 0;">
+                    Centralized Campus Operations Built for Students &amp; Faculty
+                </h2>
+                <p style="font-size: 0.93rem; color: #475569; line-height: 1.68; margin: 0 0 0.85rem 0;">
+                    CampusPilot AI replaces fragmented spreadsheets and manual approval emails with a single, database-backed campus operations platform. Students can check real-time lab and study room availability, submit structured booking or leave requests, and receive guided assistance from the integrated AI assistant.
+                </p>
+                <p style="font-size: 0.93rem; color: #475569; line-height: 1.68; margin: 0;">
+                    Faculty and department administrators gain a live oversight dashboard to review incoming requests, prevent overlapping reservations, document approval or rejection reasons, and manage facility availability across campus.
+                </p>
+            </div>
+            <div style="background: linear-gradient(145deg, #F8FAFC 0%, #FFF5F5 100%); border: 1px solid #E2E8F0; border-radius: 16px; padding: 1.45rem; display: flex; flex-direction: column; gap: 0.9rem;">
+                <div style="font-size: 0.8rem; font-weight: 800; color: #E50914; text-transform: uppercase; letter-spacing: 0.05em;">
+                    Why Institutions Use CampusPilot AI
+                </div>
+                <div style="display: flex; gap: 0.7rem; align-items: flex-start;">
+                    <span style="color: #059669; font-weight: 800;">✓</span>
+                    <span style="font-size: 0.85rem; color: #334155; line-height: 1.5;"><b>Single Source of Truth:</b> Live SQLite persistence shared across Student and Administrator portals.</span>
+                </div>
+                <div style="display: flex; gap: 0.7rem; align-items: flex-start;">
+                    <span style="color: #059669; font-weight: 800;">✓</span>
+                    <span style="font-size: 0.85rem; color: #334155; line-height: 1.5;"><b>Privacy &amp; Isolation:</b> Every student views and manages only their own reservations and leave records.</span>
+                </div>
+                <div style="display: flex; gap: 0.7rem; align-items: flex-start;">
+                    <span style="color: #059669; font-weight: 800;">✓</span>
+                    <span style="font-size: 0.85rem; color: #334155; line-height: 1.5;"><b>Self-Service + Oversight:</b> Discussion rooms confirm immediately while specialized labs go through admin review.</span>
+                </div>
+            </div>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
+
+    # --------------------------------------------------------------------------
+    # SECTION 5: HOW IT WORKS
+    # --------------------------------------------------------------------------
+    st.markdown(
+        clean_html("""
+        <span id="how-it-works" class="cp-section-anchor"></span>
+        <div class="cp-section-header">
+            <span class="cp-section-eyebrow">Workflow</span>
+            <h2 class="cp-section-title">How CampusPilot AI Works</h2>
+            <p class="cp-section-sub">
+                A clear three-step workflow connecting student requests with real-time administrative decisions.
+            </p>
+        </div>
+
+        <div class="cp-steps-grid">
+            <div class="cp-step-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem;">
+                    <span style="background: rgba(229, 9, 20, 0.08); color: #E50914; font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 9999px;">STEP 01</span>
+                    <span style="font-size: 1.35rem;">🔐</span>
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 0.45rem;">Access the Platform</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Students and administrators sign in using their respective accounts via the role-verified Student or Administrator Portal.
+                </div>
+            </div>
+
+            <div class="cp-step-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem;">
+                    <span style="background: rgba(229, 9, 20, 0.08); color: #E50914; font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 9999px;">STEP 02</span>
+                    <span style="font-size: 1.35rem;">🔬</span>
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 0.45rem;">Manage Campus Services</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Students explore real-time facility availability, submit lab or room booking requests, and apply for academic or medical leave.
+                </div>
+            </div>
+
+            <div class="cp-step-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.9rem;">
+                    <span style="background: rgba(229, 9, 20, 0.08); color: #E50914; font-size: 0.76rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 9999px;">STEP 03</span>
+                    <span style="font-size: 1.35rem;">✅</span>
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 0.45rem;">Review and Approve</div>
+                <div style="font-size: 0.86rem; color: #64748B; line-height: 1.55;">
+                    Administrators receive incoming requests automatically, verify schedule conflicts, and approve or reject with documented feedback.
+                </div>
+            </div>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
+
+    # --------------------------------------------------------------------------
+    # SECTION 6: AUTHENTICATION SECTION (SPLIT LAYOUT: FORM LEFT, INFO RIGHT)
+    # --------------------------------------------------------------------------
+    st.markdown(
+        clean_html("""
+        <span id="auth" class="cp-section-anchor"></span>
+        <div class="cp-section-header" style="margin-bottom: 1.75rem;">
+            <span class="cp-section-eyebrow">Portal Access</span>
+            <h2 class="cp-section-title">Sign In or Create Your Campus Account</h2>
+            <p class="cp-section-sub">
+                Access your Student Dashboard or Institutional Administrator Portal below.
+            </p>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
+
+    col_auth_form, col_auth_info = st.columns([1.25, 0.95], gap="large")
+
+    # LEFT SIDE: EXISTING SIGN IN / CREATE ACCOUNT INTERFACE
+    with col_auth_form:
+        with st.container(border=True):
+            tab_signin, tab_create = st.tabs(["🔐 Sign In", "📝 Create Account"])
 
         # ======================================================================
         # TAB 1: SIGN IN (SECURE PORTAL SELECTOR: STUDENT & ADMINISTRATOR)
@@ -1249,6 +1741,104 @@ if st.session_state.authenticated_user is None:
                 """),
                 unsafe_allow_html=True,
             )
+
+    # RIGHT SIDE: WELCOME MESSAGE & PLATFORM BENEFITS
+    with col_auth_info:
+        st.markdown(
+            clean_html("""
+            <div style="background: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 65%, #FFF5F5 100%); border: 1px solid #E2E8F0; border-radius: 18px; padding: 1.65rem; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);">
+                <div style="display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(229, 9, 20, 0.08); color: #DC2626; border: 1px solid rgba(229, 9, 20, 0.2); font-size: 0.72rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 9999px; margin-bottom: 0.9rem;">
+                    🎓 Welcome to CampusPilot AI
+                </div>
+                <h3 style="font-size: 1.35rem; font-weight: 800; color: #0F172A; margin: 0 0 0.55rem 0; letter-spacing: -0.02em;">
+                    One Unified Portal for Students &amp; Administrators
+                </h3>
+                <p style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin: 0 0 1.2rem 0;">
+                    Sign in with your university credentials or register a new Student or Administrator account to begin managing campus resources.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.25rem;">
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.9rem 1rem;">
+                        <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.2rem;">👨‍🎓 For Students</div>
+                        <div style="font-size: 0.8rem; color: #64748B; line-height: 1.48;">
+                            Check live lab &amp; room schedules, book study rooms instantly, ask the Gemini AI Assistant, and track your own reservations &amp; leave approvals.
+                        </div>
+                    </div>
+
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.9rem 1rem;">
+                        <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.2rem;">🛡️ For Administrators</div>
+                        <div style="font-size: 0.8rem; color: #64748B; line-height: 1.48;">
+                            Monitor incoming AI Lab, Computer Lab, and Leave requests with 5-second live sync, approve or reject with documented reasons, and toggle facility status.
+                        </div>
+                    </div>
+
+                    <div style="background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.9rem 1rem;">
+                        <div style="font-size: 0.86rem; font-weight: 700; color: #0F172A; margin-bottom: 0.2rem;">🔒 Secure &amp; Isolated</div>
+                        <div style="font-size: 0.8rem; color: #64748B; line-height: 1.48;">
+                            Salted password hashing, role-enforced portal access, and strict user-level ownership filtering across all bookings.
+                        </div>
+                    </div>
+                </div>
+
+                <div style="font-size: 0.78rem; color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 0.85rem;">
+                    ✨ Need help? Scroll down to the <a href="#contact" style="color: #E50914; font-weight: 700; text-decoration: none;">Contact &amp; Support</a> section below.
+                </div>
+            </div>
+            """),
+            unsafe_allow_html=True,
+        )
+
+    # --------------------------------------------------------------------------
+    # SECTION 7: FOOTER & CONTACT
+    # --------------------------------------------------------------------------
+    st.markdown(
+        clean_html("""
+        <span id="contact" class="cp-section-anchor"></span>
+        <div class="cp-footer">
+            <div class="cp-footer-grid">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.65rem;">
+                        <div class="cp-nav-logo" style="width: 32px; height: 32px; font-size: 1rem;">🎓</div>
+                        <span style="font-size: 1.08rem; font-weight: 800; color: #0F172A;">CampusPilot <span style="color: #E50914;">AI</span></span>
+                    </div>
+                    <p style="font-size: 0.83rem; color: #64748B; line-height: 1.6; margin: 0; max-width: 360px;">
+                        Smart Campus Facility &amp; Operations Platform connecting students and faculty administrators with real-time laboratory, discussion room, and academic leave workflows.
+                    </p>
+                </div>
+
+                <div>
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+                        Navigation
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem;">
+                        <a href="#home" class="cp-nav-link">Home</a>
+                        <a href="#features" class="cp-nav-link">Features</a>
+                        <a href="#about" class="cp-nav-link">About</a>
+                        <a href="#how-it-works" class="cp-nav-link">How It Works</a>
+                        <a href="#auth" class="cp-nav-link">Sign In / Create Account</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="font-size: 0.78rem; font-weight: 800; color: #0F172A; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem;">
+                        Campus Support
+                    </div>
+                    <div style="font-size: 0.83rem; color: #64748B; line-height: 1.65;">
+                        🏛️ University Academic Operations<br>
+                        📧 Support: <code>support@campus.edu</code><br>
+                        🛡️ Version 2.5 Production &bull; 2026
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; font-size: 0.78rem; color: #94A3B8;">
+                <span>© 2026 CampusPilot AI. All rights reserved.</span>
+                <span>Built with Streamlit, FastAPI, SQLite &amp; Gemini AI</span>
+            </div>
+        </div>
+        """),
+        unsafe_allow_html=True,
+    )
 
     st.stop()
 
