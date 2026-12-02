@@ -12,7 +12,7 @@ Tests:
 9. Student inspection of rejected booking with visible rejection reason.
 10. Facility enable/disable toggle (AI Lab, Computer Lab, Discussion Rooms).
 11. Disabled facility cannot be booked.
-12. Leave request submission with automated policy acceptance ('Approved (Auto-Accepted)').
+12. Leave request submission with automated policy acceptance ('Approved (Auto-Accepted)'). 
 13. Student leave history retrieval.
 14. Administrator oversight of all campus leave requests.
 15. Administrator dashboard metrics computation from live SQLite database. 
