@@ -15,7 +15,7 @@ Tests:
 12. Leave request submission with automated policy acceptance ('Approved (Auto-Accepted)').
 13. Student leave history retrieval.
 14. Administrator oversight of all campus leave requests.
-15. Administrator dashboard metrics computation from live SQLite database.
+15. Administrator dashboard metrics computation from live SQLite database. 
 """
 
 from datetime import date, timedelta
