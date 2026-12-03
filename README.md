@@ -8,7 +8,7 @@ CampusPilot AI is a functional college project demonstrating an agentic AI assis
 
 Traditional college portals require students to navigate disjointed forms and separate portals for routine tasks. CampusPilot AI uses an LLM-powered agent to:
 1. Parse high-level natural language user intentions.
-2. Break multi-step tasks into actionable tool executions.
+2. Break multi-step tasks into actionable tool executions. 
 3. Observe real database/API outcomes and handle execution failures.
 4. Request explicit user approval prior to executing sensitive actions (e.g., leave submissions, slot cancellations).
 5. Maintain detailed execution audit trails.
