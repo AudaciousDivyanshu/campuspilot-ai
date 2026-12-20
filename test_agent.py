@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path 
-from dotenv import load_dotenv
+from dotenv import load_dotenv 
  
 # Ensure unbuffered output
 sys.stdout.reconfigure(line_buffering=True)
