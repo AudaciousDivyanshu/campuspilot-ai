@@ -14,7 +14,7 @@ Traditional college portals require students to navigate disjointed forms and se
 5. Maintain detailed execution audit trails.
 6. Benchmark agent decision-making against a baseline rule-based workflow.
  
---- 
+---  
 
 ## 🛠 Tech Stack
 
